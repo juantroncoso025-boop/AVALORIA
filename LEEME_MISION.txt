@@ -1,0 +1,94 @@
+AVALORIA - MISION DE LA FLOR Y MASCOTA DRON
+=========================================
+
+ABRIR EL PROYECTO
+1. En Godot, pulsa Importar y selecciona este ZIP.
+2. Elige una carpeta nueva y vacia como destino y confirma Importar.
+3. Espera a que termine la importacion de recursos.
+4. Ejecuta con F5 y pulsa Iniciar.
+
+Tambien puedes extraer todo el ZIP e importar el archivo project.godot
+que esta dentro de la carpeta nuevo-proyecto-de-juego-02.
+
+Este proyecto incluye las escenas, scripts y el Autoload EstadoJuego ya
+configurados. La carpeta .godot es una cache que Godot genera al abrirlo.
+
+CONTROLES
+- Flechas izquierda y derecha: caminar.
+- Espacio: saltar.
+- Z o clic izquierdo: golpear con la espada hacia el lado que mira el personaje.
+- F: interactuar con puertas, hablar con la bruja y recoger la flor.
+- F durante un dialogo: continuar; en la ultima pagina, confirmar la accion
+  que indica el boton (Aceptar mision, Entregar flor o Cerrar).
+- Esc / Ahora no: cerrar el dialogo sin aceptar la mision ni entregar la flor.
+- Los botones del dialogo tambien funcionan con el raton.
+
+ATAQUE CON ESPADA
+Cada pulsacion de Z o clic izquierdo reproduce un golpe completo. Mantener
+la tecla apretada no repite el golpe: suelta y vuelve a pulsar para atacar.
+El personaje se detiene un instante al golpear y vuelve a caminar al terminar.
+Si golpea durante un salto, sigue cayendo con normalidad.
+La espada funciona en el mapa, en la casa y en el bosque goblin. Los dialogos
+y las transiciones bloquean el ataque; F sigue siendo la tecla de interaccion.
+Esta incorporacion es una animacion: no cambia la vida del troll ni de la bruja.
+
+RECORRIDO DE LA MISION
+1. El personaje comienza en el bosque, con su dron.
+2. La puerta goblin, cerca del inicio, permanece sellada sin la mision.
+3. Camina hacia la derecha. Responde la pregunta del troll para cruzar el
+   puente y sigue hasta la casa de la bruja.
+4. Acercate a la puerta de la casa y pulsa F para entrar.
+5. Dentro, camina a la izquierda hasta la bruja y pulsa F.
+6. Lee las tres paginas del dialogo y confirma Aceptar mision al final.
+   Hablar o cerrar el dialogo antes de confirmar no desbloquea la puerta.
+7. Ve a la puerta del lado derecho del interior y pulsa F para salir.
+8. Regresa a la puerta goblin cerca del inicio del bosque y pulsa F.
+9. En el nuevo bosque goblin, recorre el sendero hacia la derecha.
+10. Acercate a la flor luminosa del final y pulsa F para recogerla.
+11. Vuelve a la puerta del inicio de ese bosque y pulsa F para regresar.
+12. Entra otra vez en la casa, habla con la bruja y confirma Entregar flor.
+    El objetivo pasa a Mision completada y la flor no vuelve a aparecer.
+
+El progreso se conserva entre escenas durante la partida. Iniciar una nueva
+partida o cerrar el juego reinicia la mision. No se ha anadido guardado en disco.
+El bosque goblin tambien respeta el bloqueo si se intenta ejecutar con F6:
+sin haber aceptado la mision, vuelve al mapa principal.
+
+MASCOTA
+El dron flota y sigue al personaje en el bosque, en la casa y en el bosque
+goblin. Cambia de lado segun la direccion del personaje y tiene helices animadas.
+Es un acompanante visual: no tiene colisiones y no bloquea puertas ni controles.
+
+ARCHIVOS NUEVOS PRINCIPALES
+- scene/bosque_goblin.tscn: nuevo bosque con salida y flor.
+- scene/dron.tscn: mascota del jugador.
+- scene/interfaz_mision.tscn: interfaz persistente de mision y dialogos.
+- scrips/estado_juego.gd: estado de la mision, transiciones y apariciones.
+- scrips/interaccion.gd: interacciones de puertas, bruja y flor.
+- scrips/interfaz_mision.gd: textos de la bruja y controles del dialogo.
+- scrips/bosque_goblin.gd: acceso y estado de la flor en la escena nueva.
+- scrips/decoracion_bosque.gd: decoracion del bosque nuevo.
+- scrips/dron.gd: dibujo y seguimiento del dron.
+
+CONSERVACION DEL PROYECTO
+Se mantienen el nombre del proyecto, nombres de nodos anteriores, fondos,
+casas, imagenes, TileMaps, posiciones y escalas de las escenas originales.
+Las escenas existentes reciben solamente nodos y recursos nuevos.
+La camara interior se amplia hasta los muros existentes para mostrar la salida.
+La correccion anterior del inicio en el bosque y la animacion de reposo sigue
+incluida. El troll recuerda que ya respondiste correctamente durante la partida.
+La actualizacion de espada conserva el nombre de animacion golpear y agrega
+una hoja independiente; no sustituye las imagenes originales del personaje.
+
+IDIOMA
+Los dialogos nuevos de la bruja estan en ingles, siguiendo el planteamiento
+anterior de Avaloria. Las indicaciones de mision y controles estan en espanol.
+
+VERIFICACION
+Probado con Godot 4.7.2: flujo de mision, cancelaciones, puertas, bloqueo previo,
+recogida y entrega, reapariciones, camaras y un unico jugador/dron activo.
+Tambien se revisaron en la ventana del juego el recorrido a pie hasta la bruja,
+la entrada y salida de la casa, el nuevo bosque y la recogida de la flor.
+Actualizacion de espada: 68 comprobaciones de ataque y 76 comprobaciones de
+regresion de la mision completadas sin fallos. Revisada visualmente en el juego
+la espada hacia ambos lados, su transparencia y su alineacion con el suelo.

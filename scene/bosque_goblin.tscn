@@ -1,0 +1,549 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scrips/bosque_goblin.gd" id="1_script"]
+[ext_resource type="Script" path="res://scrips/decoracion_bosque.gd" id="2_decoracion"]
+[ext_resource type="Script" path="res://scrips/interaccion.gd" id="3_interaccion"]
+[ext_resource type="PackedScene" path="res://scene/player.tscn" id="4_jugador"]
+[ext_resource type="Texture2D" path="res://fondos img/Sky.png" id="5_cielo"]
+[ext_resource type="Texture2D" path="res://fondos img/Background.png" id="6_montanas"]
+[ext_resource type="Texture2D" path="res://fondos img/Midground.png" id="7_colinas"]
+[ext_resource type="Texture2D" path="res://fondos img/Foreground1.png" id="8_pinos"]
+[ext_resource type="Texture2D" path="res://fondos img/Puerta_Goblin_88x96.png" id="9_puerta"]
+[ext_resource type="Texture2D" path="res://ASSEST/fourSeasonsPlatformer_ [tileset, version 2.0]/midground_/spring_.png" id="10_suelo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
+size = Vector2(3200, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_limite"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_salida"]
+size = Vector2(90, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flor"]
+size = Vector2(130, 110)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_cartel"]
+bg_color = Color(0.0431373, 0.105882, 0.0941176, 0.91)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.423529, 0.556863, 0.392157, 1)
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[node name="BosqueGoblin" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Fondo" type="Node2D" parent="."]
+z_index = -40
+
+[node name="Cielo" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.42, 0.66, 0.58, 1)
+scale = Vector2(12, 5.333333)
+texture = ExtResource("5_cielo")
+centered = false
+
+[node name="Montanas1" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.38, 0.66, 0.55, 0.6)
+position = Vector2(0, 90)
+scale = Vector2(3, 3)
+texture = ExtResource("6_montanas")
+centered = false
+
+[node name="Montanas2" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.38, 0.66, 0.55, 0.6)
+position = Vector2(810, 90)
+scale = Vector2(3, 3)
+texture = ExtResource("6_montanas")
+centered = false
+
+[node name="Montanas3" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.38, 0.66, 0.55, 0.6)
+position = Vector2(1620, 90)
+scale = Vector2(3, 3)
+texture = ExtResource("6_montanas")
+centered = false
+
+[node name="Montanas4" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.38, 0.66, 0.55, 0.6)
+position = Vector2(2430, 90)
+scale = Vector2(3, 3)
+texture = ExtResource("6_montanas")
+centered = false
+
+[node name="Colinas1" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.52, 0.89, 0.57, 0.8)
+position = Vector2(0, 140)
+scale = Vector2(3, 3)
+texture = ExtResource("7_colinas")
+centered = false
+
+[node name="Colinas2" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.52, 0.89, 0.57, 0.8)
+position = Vector2(810, 140)
+scale = Vector2(3, 3)
+texture = ExtResource("7_colinas")
+centered = false
+
+[node name="Colinas3" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.52, 0.89, 0.57, 0.8)
+position = Vector2(1620, 140)
+scale = Vector2(3, 3)
+texture = ExtResource("7_colinas")
+centered = false
+
+[node name="Colinas4" type="Sprite2D" parent="Fondo"]
+modulate = Color(0.52, 0.89, 0.57, 0.8)
+position = Vector2(2430, 140)
+scale = Vector2(3, 3)
+texture = ExtResource("7_colinas")
+centered = false
+
+[node name="BosqueLejano" type="Node2D" parent="."]
+z_index = -25
+
+[node name="PinoLejano1" type="Node2D" parent="BosqueLejano"]
+position = Vector2(10, 512)
+scale = Vector2(1.32, 1.32)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 0
+
+[node name="PinoLejano2" type="Node2D" parent="BosqueLejano"]
+position = Vector2(265, 512)
+scale = Vector2(1.14, 1.14)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 1
+
+[node name="PinoLejano3" type="Node2D" parent="BosqueLejano"]
+position = Vector2(530, 512)
+scale = Vector2(1.47, 1.47)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 2
+
+[node name="PinoLejano4" type="Node2D" parent="BosqueLejano"]
+position = Vector2(790, 512)
+scale = Vector2(1.31, 1.31)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 3
+
+[node name="PinoLejano5" type="Node2D" parent="BosqueLejano"]
+position = Vector2(1015, 512)
+scale = Vector2(1.53, 1.53)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 4
+
+[node name="PinoLejano6" type="Node2D" parent="BosqueLejano"]
+position = Vector2(1260, 512)
+scale = Vector2(1.21, 1.21)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 5
+
+[node name="PinoLejano7" type="Node2D" parent="BosqueLejano"]
+position = Vector2(1530, 512)
+scale = Vector2(1.4, 1.4)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 6
+
+[node name="PinoLejano8" type="Node2D" parent="BosqueLejano"]
+position = Vector2(1800, 512)
+scale = Vector2(1.2, 1.2)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 7
+
+[node name="PinoLejano9" type="Node2D" parent="BosqueLejano"]
+position = Vector2(2020, 512)
+scale = Vector2(1.45, 1.45)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 8
+
+[node name="PinoLejano10" type="Node2D" parent="BosqueLejano"]
+position = Vector2(2280, 512)
+scale = Vector2(1.32, 1.32)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 9
+
+[node name="PinoLejano11" type="Node2D" parent="BosqueLejano"]
+position = Vector2(2520, 512)
+scale = Vector2(1.48, 1.48)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 10
+
+[node name="PinoLejano12" type="Node2D" parent="BosqueLejano"]
+position = Vector2(2770, 512)
+scale = Vector2(1.22, 1.22)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 11
+
+[node name="PinoLejano13" type="Node2D" parent="BosqueLejano"]
+position = Vector2(3030, 512)
+scale = Vector2(1.42, 1.42)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 12
+
+[node name="PinoLejano14" type="Node2D" parent="BosqueLejano"]
+position = Vector2(3220, 512)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.08, 0.23, 0.24, 1)
+variante = 13
+
+[node name="BosqueMedio" type="Node2D" parent="."]
+z_index = -15
+
+[node name="Pino1" type="Node2D" parent="BosqueMedio"]
+position = Vector2(30, 512)
+scale = Vector2(1.12, 1.12)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.105882, 0.266667, 0.215686, 1)
+variante = 0
+
+[node name="Pino2" type="Node2D" parent="BosqueMedio"]
+position = Vector2(450, 512)
+scale = Vector2(0.94, 0.94)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.105882, 0.266667, 0.215686, 1)
+variante = 1
+
+[node name="Pino3" type="Node2D" parent="BosqueMedio"]
+position = Vector2(900, 512)
+scale = Vector2(1.05, 1.05)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.105882, 0.266667, 0.215686, 1)
+variante = 2
+
+[node name="Pino4" type="Node2D" parent="BosqueMedio"]
+position = Vector2(1360, 512)
+scale = Vector2(0.96, 0.96)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.105882, 0.266667, 0.215686, 1)
+variante = 3
+
+[node name="Pino5" type="Node2D" parent="BosqueMedio"]
+position = Vector2(1680, 512)
+scale = Vector2(1.12, 1.12)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.105882, 0.266667, 0.215686, 1)
+variante = 4
+
+[node name="Pino6" type="Node2D" parent="BosqueMedio"]
+position = Vector2(2150, 512)
+scale = Vector2(1.03, 1.03)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.105882, 0.266667, 0.215686, 1)
+variante = 5
+
+[node name="Pino7" type="Node2D" parent="BosqueMedio"]
+position = Vector2(2520, 512)
+scale = Vector2(0.92, 0.92)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.105882, 0.266667, 0.215686, 1)
+variante = 6
+
+[node name="Pino8" type="Node2D" parent="BosqueMedio"]
+position = Vector2(3100, 512)
+scale = Vector2(1.17, 1.17)
+script = ExtResource("2_decoracion")
+color_follaje = Color(0.105882, 0.266667, 0.215686, 1)
+variante = 7
+
+[node name="Vegetacion1" type="Sprite2D" parent="BosqueMedio"]
+modulate = Color(0.66, 1, 0.66, 0.62)
+position = Vector2(0, 107)
+scale = Vector2(3, 3)
+texture = ExtResource("8_pinos")
+centered = false
+
+[node name="Vegetacion2" type="Sprite2D" parent="BosqueMedio"]
+modulate = Color(0.66, 1, 0.66, 0.62)
+position = Vector2(810, 107)
+scale = Vector2(3, 3)
+texture = ExtResource("8_pinos")
+centered = false
+
+[node name="Vegetacion3" type="Sprite2D" parent="BosqueMedio"]
+modulate = Color(0.66, 1, 0.66, 0.62)
+position = Vector2(1620, 107)
+scale = Vector2(3, 3)
+texture = ExtResource("8_pinos")
+centered = false
+
+[node name="Vegetacion4" type="Sprite2D" parent="BosqueMedio"]
+modulate = Color(0.66, 1, 0.66, 0.62)
+position = Vector2(2430, 107)
+scale = Vector2(3, 3)
+texture = ExtResource("8_pinos")
+centered = false
+
+[node name="Terreno" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Pasto" type="Node2D" parent="Terreno"]
+position = Vector2(0, 512)
+script = ExtResource("2_decoracion")
+tipo = "suelo"
+textura_suelo = ExtResource("10_suelo")
+
+[node name="Colisiones" type="StaticBody2D" parent="Terreno"]
+
+[node name="Suelo" type="CollisionShape2D" parent="Terreno/Colisiones"]
+position = Vector2(1600, 624)
+shape = SubResource("RectangleShape2D_suelo")
+
+[node name="LimiteIzquierdo" type="CollisionShape2D" parent="Terreno/Colisiones"]
+position = Vector2(-16, 360)
+shape = SubResource("RectangleShape2D_limite")
+
+[node name="LimiteDerecho" type="CollisionShape2D" parent="Terreno/Colisiones"]
+position = Vector2(3216, 360)
+shape = SubResource("RectangleShape2D_limite")
+
+[node name="Decoracion" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Arbusto1" type="Node2D" parent="Decoracion"]
+position = Vector2(260, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 0
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto2" type="Node2D" parent="Decoracion"]
+position = Vector2(620, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 1
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto3" type="Node2D" parent="Decoracion"]
+position = Vector2(760, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 2
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto4" type="Node2D" parent="Decoracion"]
+position = Vector2(1120, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 3
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto5" type="Node2D" parent="Decoracion"]
+position = Vector2(1230, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 4
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto6" type="Node2D" parent="Decoracion"]
+position = Vector2(1550, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 5
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto7" type="Node2D" parent="Decoracion"]
+position = Vector2(1910, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 6
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto8" type="Node2D" parent="Decoracion"]
+position = Vector2(2030, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 7
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto9" type="Node2D" parent="Decoracion"]
+position = Vector2(2350, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 8
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto10" type="Node2D" parent="Decoracion"]
+position = Vector2(2660, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 9
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Arbusto11" type="Node2D" parent="Decoracion"]
+position = Vector2(3000, 512)
+script = ExtResource("2_decoracion")
+tipo = "arbusto"
+variante = 10
+color_follaje = Color(0.16, 0.37, 0.25, 1)
+
+[node name="Roca1" type="Node2D" parent="Decoracion"]
+position = Vector2(370, 512)
+script = ExtResource("2_decoracion")
+tipo = "roca"
+
+[node name="Roca2" type="Node2D" parent="Decoracion"]
+position = Vector2(820, 512)
+script = ExtResource("2_decoracion")
+tipo = "roca"
+
+[node name="Roca3" type="Node2D" parent="Decoracion"]
+position = Vector2(1420, 512)
+script = ExtResource("2_decoracion")
+tipo = "roca"
+
+[node name="Roca4" type="Node2D" parent="Decoracion"]
+position = Vector2(1760, 512)
+script = ExtResource("2_decoracion")
+tipo = "roca"
+
+[node name="Roca5" type="Node2D" parent="Decoracion"]
+position = Vector2(2220, 512)
+script = ExtResource("2_decoracion")
+tipo = "roca"
+
+[node name="Roca6" type="Node2D" parent="Decoracion"]
+position = Vector2(2730, 512)
+script = ExtResource("2_decoracion")
+tipo = "roca"
+
+[node name="EmblemaGoblin1" type="Node2D" parent="Decoracion"]
+position = Vector2(980, 512)
+script = ExtResource("2_decoracion")
+tipo = "totem"
+
+[node name="EmblemaGoblin2" type="Node2D" parent="Decoracion"]
+position = Vector2(1840, 512)
+script = ExtResource("2_decoracion")
+tipo = "totem"
+
+[node name="EmblemaGoblin3" type="Node2D" parent="Decoracion"]
+position = Vector2(2640, 512)
+script = ExtResource("2_decoracion")
+tipo = "totem"
+
+[node name="Antorcha1" type="Node2D" parent="Decoracion"]
+position = Vector2(240, 512)
+script = ExtResource("2_decoracion")
+tipo = "antorcha"
+variante = 0
+
+[node name="Antorcha2" type="Node2D" parent="Decoracion"]
+position = Vector2(1040, 512)
+script = ExtResource("2_decoracion")
+tipo = "antorcha"
+variante = 1
+
+[node name="Antorcha3" type="Node2D" parent="Decoracion"]
+position = Vector2(1780, 512)
+script = ExtResource("2_decoracion")
+tipo = "antorcha"
+variante = 2
+
+[node name="Antorcha4" type="Node2D" parent="Decoracion"]
+position = Vector2(2790, 512)
+script = ExtResource("2_decoracion")
+tipo = "antorcha"
+variante = 3
+
+[node name="Antorcha5" type="Node2D" parent="Decoracion"]
+position = Vector2(2970, 512)
+script = ExtResource("2_decoracion")
+tipo = "antorcha"
+variante = 4
+
+[node name="PuertaRegreso" type="Area2D" parent="."]
+position = Vector2(120, 464)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("3_interaccion")
+accion = "salir_goblin"
+mensaje = "F · Volver al bosque de Avaloria"
+
+[node name="Sprite2D" type="Sprite2D" parent="PuertaRegreso"]
+position = Vector2(0, -14)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("9_puerta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaRegreso"]
+shape = SubResource("RectangleShape2D_salida")
+
+[node name="CartelEntrada" type="PanelContainer" parent="."]
+offset_left = 300.0
+offset_top = 362.0
+offset_right = 626.0
+offset_bottom = 438.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_cartel")
+
+[node name="Texto" type="Label" parent="CartelEntrada"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.862745, 0.929412, 0.764706, 1)
+theme_override_font_sizes/font_size = 18
+text = "BOSQUE GOBLIN
+La flor brilla al este →"
+
+[node name="Santuario" type="Node2D" parent="."]
+position = Vector2(2880, 512)
+z_index = -1
+
+[node name="Base" type="Node2D" parent="Santuario"]
+scale = Vector2(1.7, 0.6)
+script = ExtResource("2_decoracion")
+tipo = "roca"
+
+[node name="FlorRecogida" type="Label" parent="Santuario"]
+visible = false
+offset_left = -140.0
+offset_top = -135.0
+offset_right = 140.0
+offset_bottom = -75.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.95, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 17
+text = "Flor recogida
+Regresa con la bruja"
+horizontal_alignment = 1
+
+[node name="FlorMision" type="Area2D" parent="."]
+position = Vector2(2880, 474)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("3_interaccion")
+accion = "recoger_flor"
+mensaje = "F · Recoger la flor para la bruja"
+
+[node name="Visual" type="Node2D" parent="FlorMision"]
+position = Vector2(0, 30)
+script = ExtResource("2_decoracion")
+tipo = "flor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlorMision"]
+shape = SubResource("RectangleShape2D_flor")
+
+[node name="PuntoEntrada" type="Marker2D" parent="."]
+position = Vector2(180, 520)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("4_jugador")]
+position = Vector2(180, 520)

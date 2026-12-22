@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dx6nl38lx8wlm"]
+
+[ext_resource type="Texture2D" uid="uid://dqd5ev02p41w2" path="res://menu/exec-97c87957-4993-42c4-bda3-12f7d177b904.png" id="1_e5g8k"]
+[ext_resource type="Script" uid="uid://c3r0u4k8k08h2" path="res://scene/menu.gd" id="1_vi6sp"]
+[ext_resource type="PackedScene" uid="uid://dp3v0cn0o0mcr" path="res://scene/map.tscn" id="2_1qlln"]
+[ext_resource type="Texture2D" uid="uid://ckptbvslqgfal" path="res://menu/Logo de Avaloria en pixel art.png" id="2_8hxod"]
+[ext_resource type="Texture2D" uid="uid://c0kl8t1kemtu2" path="res://menu/exec-64e65291-050e-40ff-8471-992b5a5ffd3b.png" id="4_1qlln"]
+[ext_resource type="Texture2D" uid="uid://cfws43rjbyhmu" path="res://menu/exec-07399ed1-6c09-4d0e-b1cc-7f89bdf4b921.png" id="5_wd6lm"]
+[ext_resource type="Texture2D" uid="uid://6fee24rfng8v" path="res://menu/exec-4c01eb66-2110-4d65-a233-869e5f5a14ca.png" id="6_nuiae"]
+
+[node name="Control" type="Control" unique_id=753692976]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vi6sp")
+level_scene = ExtResource("2_1qlln")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1747838246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_e5g8k")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2140685634]
+custom_minimum_size = Vector2(380, 216)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -504.0
+offset_top = 80.0
+offset_right = -124.0
+offset_bottom = 296.0
+grow_horizontal = 0
+texture = ExtResource("2_8hxod")
+expand_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=729231101]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 189.0
+offset_right = 345.0
+offset_bottom = 279.0
+
+[node name="BoxContainer" type="BoxContainer" parent="CenterContainer" unique_id=190684839]
+layout_mode = 2
+
+[node name="MainOptions" type="VBoxContainer" parent="CenterContainer/BoxContainer" unique_id=963194088]
+layout_mode = 2
+
+[node name="StartButton" type="TextureButton" parent="CenterContainer/BoxContainer/MainOptions" unique_id=29108983]
+custom_minimum_size = Vector2(300, 90)
+layout_mode = 2
+texture_normal = ExtResource("4_1qlln")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="CenterContainer/BoxContainer/MainOptions" unique_id=81456146]
+custom_minimum_size = Vector2(300, 90)
+layout_mode = 2
+texture_normal = ExtResource("5_wd6lm")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ExitButton" type="TextureButton" parent="CenterContainer/BoxContainer/MainOptions" unique_id=473073703]
+custom_minimum_size = Vector2(300, 90)
+layout_mode = 2
+texture_normal = ExtResource("6_nuiae")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsOptions" type="VBoxContainer" parent="." unique_id=1322411554]
+custom_minimum_size = Vector2(300, 35)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 220.0
+offset_right = 380.0
+offset_bottom = 498.0
+
+[node name="Volumen" type="Label" parent="SettingsOptions" unique_id=651160696]
+layout_mode = 2
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsOptions" unique_id=370951211]
+custom_minimum_size = Vector2(300, 35)
+layout_mode = 2
+value = 80.0
+
+[node name="BackButton" type="Button" parent="SettingsOptions" unique_id=202282946]
+layout_mode = 2
+text = "VOLVER"

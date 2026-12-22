@@ -1,0 +1,42 @@
+AVALORIA - ANIMACION DE ESPADA
+================================
+
+Controles: Z o clic izquierdo.
+Seis cuadros a 11 FPS, una vez por pulsacion, hacia el lado del personaje.
+Nombre conservado en Godot: golpear.
+Hoja transparente: ASSEST/img/ataque_espada.png (1536 x 1024, 3 x 2 celdas).
+Integrada en scene/player.tscn y scene/map.tscn.gd.
+
+La espada es una animacion; no incorpora dano o combate contra personajes.
+La hoja original de caminar/saltar permanece intacta.
+
+La imagen se creo con la herramienta integrada de generacion de imagenes,
+usando como referencia al protagonista original. Los prompts completos de
+creacion y limpieza de transparencia se incluyen a continuacion.
+
+GENERATOR: built-in image_gen, transparent_background=true
+
+INITIAL PROMPT
+Use case: identity-preserve.
+Asset type: production 2D Godot game animation sprite sheet, transparent PNG.
+Input image: the supplied image is the reference for the SAME protagonist's identity, outfit, proportions and pixel-art rendering. Create a new sword-attack animation sheet for that exact protagonist; do not reproduce the old sheet's colored background or punching poses.
+Primary request: exactly SIX distinct sequential frames of one complete right-facing sword slash, arranged in exactly 3 columns by 2 rows, read left-to-right, then top-to-bottom. Canvas 1536 by 1024 pixels. Each grid cell is exactly 512 by 512 pixels. No visible grid lines, labels or text.
+Subject: youthful male adventurer, messy spiky black hair, light warm skin, large dark eyes, red scarf with two loose tails, blue tunic with fine golden trim, pale cuffs, brown leather belt and diagonal strap, brown fingerless fighting gloves, dark charcoal trousers, brown cuffed boots. Preserve his face, hair silhouette, clothing and proportions from the reference.
+Weapon: a single straight steel longsword, pale silver blade with a bright edge, simple small gold crossguard and dark brown grip. Keep this same sword attached naturally to his forward/right hand in every frame. No shield, scabbard or second weapon.
+Frame 1 upper left: grounded ready stance, sword angled forward and slightly up.
+Frame 2 upper middle: anticipation, knees bent slightly, torso twists back and sword is raised above and behind the right shoulder.
+Frame 3 upper right: start of the forward downward slash, sword above head moving forward, scarf trails left.
+Frame 4 lower left: fully extended decisive slash to the right, slight forward lunge, blade reaches to the right, short crisp pale-blue curved slash trail only close to blade.
+Frame 5 lower middle: follow-through with sword forward/downward, torso returns toward upright.
+Frame 6 lower right: return to the same grounded ready stance as frame 1.
+Style: crisp outlined detailed pixel art matching the supplied sprite reference, chunky coherent pixels, sharp edges, limited pixel-cluster shading. Flat 2D side-view, all six frames face right. This is one character repeated six times, not six different characters.
+Alignment: same character scale and foot baseline in every cell, head-to-boots height about 360 pixels, foot soles anchored at cell-local y=440, torso/body centered near cell-local x=230. Keep the entire character, sword, scarf and trail fully INSIDE its cell with clear transparent gutters, nothing cropped, no overlap into other cells. No camera motion or perspective changes.
+Background: actual clean alpha transparency everywhere outside the figures and sword/trail. No background, no floor, no ground shadow, no colored blocks, no checkerboard drawn into image, no red glow. No text, no watermark, no additional objects.
+
+FINAL CLEANUP PROMPT
+Use case: background-extraction.
+Edit target: this existing six-frame sword-attack sprite sheet.
+Change ONLY the background and alpha. Remove EVERY dark brown, black, gray or red background gradient and EVERY environmental red glow around the characters. The PNG must have fully transparent alpha=0 pixels outside the characters, swords and the small pale-blue slash trail.
+Keep all SIX sprites pixel-for-pixel in their same positions, keep canvas1536×1024 and the exact3 columns×2rows layout. Preserve the character identity, body sizes, clothing, swords, six poses and all sharp black outline pixels. The character and sword interiors must be fully opaque, not faded.
+Make edges crisp and clean for a pixel-art game sprite. No floor, shadow, tint, haze, aura, colored background, labels, text, grid, or drawn checkerboard. Preserve only the small blue blade swipe in frame4. Actual transparent background PNG, clean cutouts.
+

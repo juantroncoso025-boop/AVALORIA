@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scrips/dron.gd" id="1_dron"]
+
+[node name="Dron" type="Node2D"]
+show_behind_parent = true
+position = Vector2(-44, -78)
+script = ExtResource("1_dron")
